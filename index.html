@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ThreeStack — Custom Websites &amp; Systems You Own</title>
+<meta name="description" content="ThreeStack is a team of three developers. We build custom websites and ready-made business systems you can try live and buy with the full source code." />
+<meta name="theme-color" content="#0a0e17" />
+<link rel="icon" href="favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js" } }
+</script>
+</head>
+<body>
+
+<!-- ===================== LOADER ===================== -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <img src="assets/img/logo.svg" alt="" class="loader-logo" />
+    <div class="loader-name">THREE<span>STACK</span></div>
+    <div class="loader-bar"><i id="loaderFill"></i></div>
+    <div class="loader-pct" id="loaderPct">0%</div>
+  </div>
+</div>
+
+<!-- ===================== CURSOR ===================== -->
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- ===================== GRAIN ===================== -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ===================== EDGE GLOW + SCROLL PROGRESS ===================== -->
+<div class="edge-glow" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><i id="scrollProg"></i></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="nav-brand" href="#home">
+      <img src="assets/img/logo.svg" alt="ThreeStack logo" />
+      <span>THREE<b>STACK</b></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#about">What we do</a>
+      <a href="#systems">Systems</a>
+      <a href="#process">Process</a>
+      <a href="#team">Team</a>
+      <a href="https://threestack.onrender.com/" target="_blank" rel="noopener">Main site&nbsp;&#8599;</a>
+    </nav>
+    <a class="btn btn-primary btn-sm magnetic" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=threestack344@gmail.com&amp;su=Website%20quote%20request%20%E2%80%94%20ThreeStack" target="_blank" rel="noopener">Get a quote</a>
+    <button class="nav-burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="home">
+    <canvas class="hero-canvas" id="scene"></canvas>
+    <div class="hero-aurora" aria-hidden="true"></div>
+    <div class="hero-scan" aria-hidden="true"></div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="badge" data-hero><i class="dot"></i> Custom websites &bull; Ready-made systems</span>
+        <h1 class="hero-title">
+          <span class="line"><em>Custom</em> websites.</span>
+          <span class="line grad">Systems you own.</span>
+        </h1>
+        <p class="hero-sub" data-hero>
+          We&rsquo;re a team of three developers. We design and build custom
+          websites that help your business thrive &mdash; and complete business
+          systems you can try in a live demo, then buy once with the full
+          source code.
+        </p>
+        <div class="hero-actions" data-hero>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=threestack344@gmail.com&amp;su=Website%20quote%20request%20%E2%80%94%20ThreeStack" target="_blank" rel="noopener" class="btn btn-primary magnetic">
+            Request a website quote
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#systems" class="btn btn-ghost magnetic">Browse ready-made systems</a>
+        </div>
+        <div class="hero-stats" data-hero>
+          <div class="stat"><strong data-count="9" data-suffix="+">0</strong><span>Ready-made systems</span></div>
+          <div class="stat"><strong data-count="100" data-suffix="%">0</strong><span>Source code included</span></div>
+          <div class="stat"><strong data-count="3">0</strong><span>Developers, one stack</span></div>
+        </div>
+      </div>
+    </div>
+
+    <span class="scene-chip chip-1" aria-hidden="true">&#9654; Live preview</span>
+    <span class="scene-chip chip-2" aria-hidden="true">&lt;/&gt; Full source code</span>
+    <span class="scene-chip chip-3" aria-hidden="true">&#9889; One-time purchase</span>
+
+    <span class="hero-tag" data-hero aria-hidden="true">Digital Core // scroll to separate</span>
+    <a class="scroll-cue" href="#about"><span>Scroll to continue</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+  </section>
+
+  <!-- ===================== MARQUEE ===================== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>PHP</span><i></i><span>MySQL</span><i></i><span>JavaScript</span><i></i><span>Laravel</span><i></i><span>Supabase</span><i></i><span>React</span><i></i><span>Flutter</span><i></i><span>Cloudflare Workers</span><i></i><span>Docker</span><i></i><span>REST APIs</span><i></i>
+      <span>PHP</span><i></i><span>MySQL</span><i></i><span>JavaScript</span><i></i><span>Laravel</span><i></i><span>Supabase</span><i></i><span>React</span><i></i><span>Flutter</span><i></i><span>Cloudflare Workers</span><i></i><span>Docker</span><i></i><span>REST APIs</span><i></i>
+    </div>
+  </div>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">What we do</span>
+        <h2>Websites for your customers.<br /><span class="grad">Systems for your team.</span></h2>
+      </div>
+      <div class="pillars">
+        <article class="pillar reveal">
+          <span class="pillar-num">01</span>
+          <div class="pillar-icon icon-cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <h3>Websites built around your customers</h3>
+          <p>Caf&eacute; menu, clinic booking, quote request &mdash; we design the pages and features around what people actually come to your business to do.</p>
+        </article>
+        <article class="pillar reveal">
+          <span class="pillar-num">02</span>
+          <div class="pillar-icon icon-violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>
+          </div>
+          <h3>Systems you see in action first</h3>
+          <p>Every product in our catalog is a finished, working system. Open the live preview, then book a demo of the exact workflow your team cares about.</p>
+        </article>
+        <article class="pillar reveal">
+          <span class="pillar-num">03</span>
+          <div class="pillar-icon icon-pink">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>
+          </div>
+          <h3>A full handover, not a subscription</h3>
+          <p>Source code, database, documentation, and setup support in one purchase. Host it on your server, brand it yours, extend it as you grow.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WORDMARK ===================== -->
+  <section class="wordmark" aria-hidden="true">
+    <div class="word word-fill-a">THREESTACK</div>
+    <div class="word-sub">three developers &middot; one stack</div>
+  </section>
+
+  <!-- ===================== SYSTEMS ===================== -->
+  <section class="section systems" id="systems">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">The catalog</span>
+        <h2>Explore our <span class="grad">ready-made systems</span></h2>
+        <p>Nine finished products. Every one opens in a live preview &mdash; try it before you buy a single line of code.</p>
+      </div>
+      <div class="systems-grid" id="systemsGrid"><!-- cards injected by JS --></div>
+    </div>
+  </section>
+
+  <!-- ===================== SHOWREEL ===================== -->
+  <section class="showreel" id="reel">
+    <div class="container section-head reveal">
+      <span class="eyebrow">In motion</span>
+      <h2>Scroll through <span class="grad">the systems</span></h2>
+      <p>Every frame below is a real, working product &mdash; not a mockup. Open any of them live from the catalog above.</p>
+    </div>
+    <div class="reel-viewport">
+      <div class="reel-track" id="reelTrack"><!-- shots injected by JS --></div>
+    </div>
+    <div class="reel-hint" aria-hidden="true"><span class="hint-pill"><i></i>Scroll to continue</span></div>
+    <div class="reel-progress" aria-hidden="true"><i id="reelFill"></i></div>
+  </section>
+
+  <!-- ===================== WASH — pinned color flood ===================== -->
+  <section class="wash" id="wash">
+    <div class="wash-flood" aria-hidden="true"></div>
+    <div class="wash-gridlines" aria-hidden="true"></div>
+    <div class="container wash-inner">
+      <span class="eyebrow">No lock-in</span>
+      <h2 class="wash-title">
+        <span class="line">Every line.</span>
+        <span class="line grad">Yours.</span>
+      </h2>
+      <p class="wash-sub">One purchase &mdash; full source code, database, and docs. Fork it, rebrand it, extend it.</p>
+      <div class="wash-spec">
+        <div class="ws-row"><b>src/</b><span>complete codebase</span></div>
+        <div class="ws-row"><b>db/</b><span>schema + seed data</span></div>
+        <div class="ws-row"><b>docs/</b><span>setup + handover</span></div>
+        <div class="ws-row"><b>lic/</b><span>yours, forever</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROCESS ===================== -->
+  <section class="section process" id="process">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>First message <span class="grad">to full ownership</span></h2>
+        <p>Whether it&rsquo;s a custom website or a ready-made system, the path is the same: see it, approve it, own it.</p>
+      </div>
+      <ol class="steps">
+        <li class="step reveal" data-reveal="left">
+          <span class="step-num">01</span>
+          <h3>Tell us what you need</h3>
+          <p>Describe your business and what visitors should do &mdash; or pick a system from the catalog that fits a task your team does daily.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">02</span>
+          <h3>See it before you commit</h3>
+          <p>Try the live preview and book a guided demo &mdash; or review a fixed project plan and quote before any work begins.</p>
+        </li>
+        <li class="step reveal" data-reveal="right">
+          <span class="step-num">03</span>
+          <h3>Launch and take the reins</h3>
+          <p>We deploy, brand, and walk your team through it. You keep the source code, database, and docs &mdash; no ongoing subscription.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== TEAM ===================== -->
+  <section class="section team" id="team">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">The team</span>
+        <h2>Three devs. <span class="grad">One powerful stack.</span></h2>
+        <p>ThreeStack is the three of us &mdash; each owning a layer of every system we ship.</p>
+      </div>
+      <div class="team-grid">
+        <article class="member reveal layer-cyan" data-reveal="left">
+          <div class="avatar av-cyan">BE</div>
+          <h3>Back-End Stack</h3>
+          <p class="member-role">PHP &middot; MySQL &middot; APIs</p>
+          <p class="member-blurb">Builds the logic, data models, and security behind every system.</p>
+        </article>
+        <article class="member reveal layer-violet">
+          <div class="avatar av-violet">FE</div>
+          <h3>Front-End Stack</h3>
+          <p class="member-role">JavaScript &middot; UI/UX</p>
+          <p class="member-blurb">Designs the interfaces and workflows your staff will actually enjoy using.</p>
+        </article>
+        <article class="member reveal layer-pink" data-reveal="right">
+          <div class="avatar av-pink">OP</div>
+          <h3>Ops Stack</h3>
+          <p class="member-role">Deployment &middot; Support</p>
+          <p class="member-blurb">Handles installation, server setup, and keeping systems running after handover.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WORDMARK 2 ===================== -->
+  <section class="wordmark" aria-hidden="true">
+    <div class="word word-fill-b">OWNED.</div>
+    <div class="word-sub">source code &middot; database &middot; docs &middot; no subscription</div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="cta-band" id="contact">
+    <div class="cta-glow" aria-hidden="true"></div>
+    <div class="container cta-inner reveal" data-reveal="scale">
+      <h2>What would you like<br /><span class="grad">to build or try?</span></h2>
+      <p>Tell us what your business does and the first thing a customer should do on your site &mdash; or send the name of a system you&rsquo;d like to see live.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary btn-lg magnetic" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=threestack344@gmail.com&amp;su=Website%20quote%20request%20%E2%80%94%20ThreeStack" target="_blank" rel="noopener">Request a website quote</a>
+        <a class="btn btn-ghost btn-lg magnetic" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=threestack344@gmail.com&amp;su=System%20demo%20request%20%E2%80%94%20ThreeStack" target="_blank" rel="noopener">Book a system demo</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <a class="nav-brand" href="#home">
+      <img src="assets/img/logo.svg" alt="ThreeStack logo" />
+      <span>THREE<b>STACK</b></span>
+    </a>
+    <div class="footer-links">
+      <a href="mailto:threestack344@gmail.com">threestack344@gmail.com</a>
+      <a href="https://threestack.onrender.com/" target="_blank" rel="noopener">threestack.onrender.com</a>
+    </div>
+    <span class="footer-copy">&copy; 2026 ThreeStack. Built by three devs.</span>
+  </div>
+</footer>
+
+<script>
+window.addEventListener("load", function () {
+  setTimeout(function () {
+    if (window.__tsBooted) return;
+    var l = document.getElementById("loader");
+    if (l) l.classList.add("done");
+    document.querySelectorAll(".reveal").forEach(function (e) {
+      e.style.opacity = "1"; e.style.transform = "none";
+    });
+    document.querySelectorAll(".section-head h2, .cta-inner h2").forEach(function (e) {
+      e.style.clipPath = "none";
+    });
+  }, 8000);
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
